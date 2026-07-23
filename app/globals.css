@@ -107,184 +107,67 @@ a {
   height: min(46vw, 480px);
   max-height: 58svh;
   min-height: 240px;
-  perspective: 900px;
   position: relative;
   width: min(88vw, 1120px);
 }
 
-.ignition-rig::before,
-.ignition-rig::after {
-  background:
-    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22), transparent 58%),
-    radial-gradient(ellipse at center, rgba(255, 21, 56, 0.12), transparent 68%),
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-  content: "";
-  display: none;
-  filter: blur(22px);
-  height: 118px;
-  opacity: 0;
-  position: absolute;
-  top: 49%;
-  transform: translateY(-50%) skewX(-18deg);
-  width: 24%;
-}
-
-.ignition-rig::before {
-  animation: headlight-glow-left var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: 14%;
-  top: 52%;
-}
-
-.ignition-rig::after {
-  animation: headlight-glow-right var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: 43%;
-  transform: translateY(-50%) skewX(-14deg);
-  width: 36%;
-}
-
-.ignition-headlight {
-  filter: none;
-  height: 92px;
-  opacity: 0;
+.car-outline-svg {
+  aspect-ratio: 1200 / 520;
+  height: auto;
+  left: 50%;
+  max-height: 58svh;
+  max-width: 1180px;
   overflow: visible;
   position: absolute;
   top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 1180px);
 }
 
-.ignition-headlight::before,
-.ignition-headlight::after {
-  content: "";
-  display: none;
-  position: absolute;
+.car-outline-line {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.ignition-headlight i {
-  border-radius: 999px;
-  display: block;
-  position: absolute;
-  transform-origin: center;
-}
-
-.ignition-headlight i:first-child {
-  background: linear-gradient(
-    96deg,
-    transparent 0%,
-    rgba(230, 246, 255, 0.32) 7%,
-    #ffffff 24%,
-    rgba(255, 255, 255, 0.98) 72%,
-    rgba(214, 238, 255, 0.52) 90%,
-    transparent 100%
-  );
-  clip-path: polygon(0 60%, 7% 26%, 82% 0, 100% 20%, 96% 58%, 9% 100%);
-  filter: none;
-  height: 12px;
-  left: 0;
-  top: 12px;
-  width: 102%;
-}
-
-.ignition-headlight i:last-child {
-  background: linear-gradient(
-    98deg,
-    transparent 0%,
-    rgba(226, 246, 255, 0.28) 9%,
-    rgba(255, 255, 255, 0.96) 24%,
-    #ffffff 66%,
-    rgba(205, 235, 255, 0.64) 86%,
-    transparent 100%
-  );
-  clip-path: polygon(0 28%, 15% 66%, 70% 68%, 100% 0, 95% 52%, 72% 100%, 13% 100%);
-  filter: none;
-  height: 9px;
-  left: 7%;
-  top: 47px;
-  width: 87%;
-}
-
-.headlight-left {
-  animation: headlight-left-on var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: 15%;
-  transform: translateY(-50%) rotate(-6deg);
-  transform-origin: right center;
-  width: 17%;
-}
-
-.headlight-right {
-  animation: headlight-right-on var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: 44%;
-  transform: translateY(-50%) rotate(-10deg);
-  transform-origin: left center;
-  width: 29%;
-}
-
-.headlight-left i:last-child {
-  left: 6%;
-}
-
-.headlight-left i:first-child,
-.headlight-left i:last-child {
-  transform: scaleX(-1);
-}
-
-.headlight-right i:last-child {
-  left: 7%;
-}
-
-.ignition-beam {
-  background:
-    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24), transparent 64%),
-    linear-gradient(96deg, transparent, rgba(255, 255, 255, 0.22), rgba(255, 21, 56, 0.08), transparent);
-  display: none;
-  filter: blur(18px);
-  height: 26%;
+.car-outline-base .car-outline-line {
+  animation: car-outline-draw var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 21, 56, 0.78))
+    drop-shadow(0 0 26px rgba(255, 21, 56, 0.42));
   opacity: 0;
-  position: absolute;
-  top: 41%;
-  width: 52%;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
-.beam-left {
-  animation: beam-left-open var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: -10%;
-  transform: perspective(700px) rotateY(26deg) rotateZ(-5deg) scaleX(0.1);
-  transform-origin: right center;
-}
-
-.beam-right {
-  animation: beam-right-open var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  left: 29%;
-  transform: perspective(700px) rotateY(18deg) rotateZ(-8deg) scaleX(0.1);
-  transform-origin: left center;
-}
-
-.ignition-hood {
-  animation: hood-reveal var(--ignition-duration) ease forwards;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26) 20%, rgba(255, 255, 255, 0.72) 54%, transparent);
-  filter: blur(0.3px);
-  height: 1px;
-  left: 18%;
+.car-outline-runner .car-outline-line {
+  animation: car-outline-run var(--ignition-duration) cubic-bezier(0.74, 0, 0.16, 1) forwards;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 21, 56, 0.95))
+    drop-shadow(0 0 42px rgba(255, 21, 56, 0.78));
   opacity: 0;
-  position: absolute;
-  right: 24%;
-  top: 43%;
-  transform-origin: 58% center;
+  stroke: var(--red);
+  stroke-dasharray: 0.05 0.95;
+  stroke-dashoffset: 1;
 }
 
-.ignition-redline {
-  animation: redline-pulse var(--ignition-duration) ease forwards;
-  background: linear-gradient(90deg, transparent, var(--red), transparent);
-  bottom: 26%;
-  box-shadow: 0 0 28px rgba(255, 21, 56, 0.62);
-  height: 2px;
-  left: 16%;
-  opacity: 0;
-  position: absolute;
-  right: 32%;
+.outline-main {
+  stroke-width: 3.4;
+}
+
+.outline-detail {
+  stroke-width: 2.1;
+}
+
+.outline-accent {
+  stroke-width: 1.7;
 }
 
 @keyframes ignition-fade {
   0%,
-  78% {
+  92% {
     opacity: 1;
   }
 
@@ -298,170 +181,53 @@ a {
   }
 }
 
-@keyframes headlight-left-on {
+@keyframes car-outline-draw {
   0%,
-  22% {
+  12% {
     opacity: 0;
-    transform: translateY(-50%) rotate(-6deg) scaleX(0.08);
+    stroke-dashoffset: 1;
   }
 
-  34% {
-    opacity: 0.34;
-    transform: translateY(-50%) rotate(-6deg) scaleX(0.28);
-  }
-
-  50% {
-    opacity: 1;
-    transform: translateY(-50%) rotate(-6deg) scaleX(1);
-  }
-
-  78% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(-6deg) scaleX(1.04);
-  }
-}
-
-@keyframes headlight-right-on {
-  0%,
-  28% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(-10deg) scaleX(0.08);
-  }
-
-  42% {
-    opacity: 0.38;
-    transform: translateY(-50%) rotate(-10deg) scaleX(0.28);
-  }
-
-  58% {
-    opacity: 1;
-    transform: translateY(-50%) rotate(-10deg) scaleX(1);
-  }
-
-  78% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(-10deg) scaleX(1.04);
-  }
-}
-
-@keyframes headlight-glow-left {
-  0%,
-  28% {
-    opacity: 0;
-  }
-
-  50%,
-  74% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes headlight-glow-right {
-  0%,
-  36% {
-    opacity: 0;
-  }
-
-  56%,
-  74% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes beam-left-open {
-  0%,
   30% {
-    opacity: 0;
-    transform: perspective(700px) rotateY(26deg) rotateZ(-5deg) scaleX(0.1);
+    opacity: 0.55;
   }
 
-  58% {
-    opacity: 0.68;
-    transform: perspective(700px) rotateY(26deg) rotateZ(-5deg) scaleX(1);
+  76% {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
 
-  82% {
-    opacity: 0.5;
-  }
-
-  100% {
-    opacity: 0;
-    transform: perspective(700px) rotateY(26deg) rotateZ(-5deg) scaleX(1.06);
-  }
-}
-
-@keyframes beam-right-open {
-  0%,
-  38% {
-    opacity: 0;
-    transform: perspective(700px) rotateY(18deg) rotateZ(-8deg) scaleX(0.1);
-  }
-
-  64% {
-    opacity: 0.7;
-    transform: perspective(700px) rotateY(18deg) rotateZ(-8deg) scaleX(1);
-  }
-
-  82% {
-    opacity: 0.5;
+  92% {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
 
   100% {
     opacity: 0;
-    transform: perspective(700px) rotateY(18deg) rotateZ(-8deg) scaleX(1.08);
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes hood-reveal {
+@keyframes car-outline-run {
   0%,
-  45% {
+  10% {
     opacity: 0;
-    transform: rotate(-5deg) scaleX(0.2);
+    stroke-dashoffset: 1;
   }
 
-  62%,
+  22%,
+  78% {
+    opacity: 1;
+  }
+
   80% {
-    opacity: 0.72;
-    transform: rotate(-5deg) scaleX(1);
+    stroke-dashoffset: 0;
   }
 
+  88%,
   100% {
     opacity: 0;
-    transform: rotate(-5deg) scaleX(1.06);
-  }
-}
-
-@keyframes redline-pulse {
-  0%,
-  58% {
-    opacity: 0;
-    transform: scaleX(0.18);
-  }
-
-  70% {
-    opacity: 0.9;
-    transform: scaleX(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1.08);
+    stroke-dashoffset: 0;
   }
 }
 
@@ -1427,33 +1193,10 @@ a {
     width: 100vw;
   }
 
-  .ignition-headlight {
-    height: 72px;
-  }
-
-  .headlight-left {
-    left: 10%;
-    width: 21%;
-  }
-
-  .headlight-right {
-    left: 40%;
-    width: 38%;
-  }
-
-  .ignition-beam {
-    height: 28%;
-    width: 58%;
-  }
-
-  .ignition-hood {
-    left: 12%;
-    right: 12%;
-  }
-
-  .ignition-redline {
-    left: 12%;
-    right: 18%;
+  .car-outline-svg {
+    max-height: 42svh;
+    transform: translate(-50%, -50%);
+    width: 94vw;
   }
 }
 
@@ -1469,12 +1212,8 @@ a {
     transition-duration: 0.001ms !important;
   }
 
-  .ignition-rig::before,
-  .ignition-rig::after,
-  .ignition-headlight,
-  .ignition-beam,
-  .ignition-hood,
-  .ignition-redline {
+  .car-outline-base .car-outline-line,
+  .car-outline-runner .car-outline-line {
     animation-duration: var(--ignition-duration);
   }
 }

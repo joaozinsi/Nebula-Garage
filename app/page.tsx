@@ -490,18 +490,106 @@ function IgnitionIntro() {
   return (
     <div className="ignition-intro" aria-hidden="true">
       <div className="ignition-rig">
-        <span className="ignition-beam beam-left" />
-        <span className="ignition-beam beam-right" />
-        <span className="ignition-headlight headlight-left">
-          <i />
-          <i />
-        </span>
-        <span className="ignition-headlight headlight-right">
-          <i />
-          <i />
-        </span>
-        <span className="ignition-hood" />
-        <span className="ignition-redline" />
+        <svg
+          className="car-outline-svg"
+          focusable="false"
+          viewBox="0 0 1200 520"
+        >
+          <g className="car-outline-base">
+            <path
+              className="car-outline-line outline-main"
+              d="M54 373 C116 330 184 291 276 268 C350 212 467 151 640 139 C782 129 892 164 1010 238 C1076 238 1136 259 1170 304"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-main"
+              d="M74 389 C181 421 334 425 470 398 C577 431 771 434 933 407 C1028 389 1114 384 1176 401"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M360 256 C454 188 565 160 690 164 C786 168 874 195 945 248"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M492 218 C581 181 704 181 805 216 C849 231 884 250 914 274"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M118 404 C214 431 345 433 462 414 C642 455 843 452 1012 420"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M503 401 C514 334 570 290 638 292 C708 295 753 348 752 414"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M908 397 C923 336 977 302 1037 310 C1092 319 1130 359 1131 416"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-accent"
+              d="M740 306 C796 275 866 272 928 300 C890 333 828 352 748 352"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-accent"
+              d="M956 229 C1008 205 1080 191 1158 190 M1040 211 L1186 185"
+              pathLength={1}
+            />
+          </g>
+          <g className="car-outline-runner">
+            <path
+              className="car-outline-line outline-main"
+              d="M54 373 C116 330 184 291 276 268 C350 212 467 151 640 139 C782 129 892 164 1010 238 C1076 238 1136 259 1170 304"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-main"
+              d="M74 389 C181 421 334 425 470 398 C577 431 771 434 933 407 C1028 389 1114 384 1176 401"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M360 256 C454 188 565 160 690 164 C786 168 874 195 945 248"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M492 218 C581 181 704 181 805 216 C849 231 884 250 914 274"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M118 404 C214 431 345 433 462 414 C642 455 843 452 1012 420"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M503 401 C514 334 570 290 638 292 C708 295 753 348 752 414"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-detail"
+              d="M908 397 C923 336 977 302 1037 310 C1092 319 1130 359 1131 416"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-accent"
+              d="M740 306 C796 275 866 272 928 300 C890 333 828 352 748 352"
+              pathLength={1}
+            />
+            <path
+              className="car-outline-line outline-accent"
+              d="M956 229 C1008 205 1080 191 1158 190 M1040 211 L1186 185"
+              pathLength={1}
+            />
+          </g>
+        </svg>
       </div>
     </div>
   );

@@ -58,10 +58,11 @@ test("removes starter-only preview assets", async () => {
   ]);
 
   assert.match(css, /canvas-stage/);
-  assert.match(css, /headlight-left-on/);
+  assert.match(css, /car-outline-draw/);
+  assert.match(css, /car-outline-run/);
   assert.match(css, /--ignition-duration: 8\.55s/);
-  assert.match(css, /clip-path: polygon/);
-  assert.doesNotMatch(css, /repeating-radial-gradient\(circle/);
+  assert.match(page, /car-outline-svg/);
+  assert.doesNotMatch(page, /ignition-headlight|headlight-left|headlight-right/);
   assert.match(page, /@react-three\/fiber/);
   assert.match(page, /prefersReducedMotion \? 7600 : 8600/);
   assert.match(page, /nebula-hypercar\.png/);
