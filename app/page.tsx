@@ -516,7 +516,7 @@ export default function Home() {
     ).matches;
     const introTimer = window.setTimeout(
       () => setShowIntro(false),
-      prefersReducedMotion ? 2600 : 3600,
+      prefersReducedMotion ? 7600 : 8600,
     );
 
     return () => {
