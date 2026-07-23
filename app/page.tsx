@@ -13,6 +13,51 @@ import * as THREE from "three";
 
 const CAR_TEXTURE = "/assets/nebula-hypercar.png";
 
+const engineeringSystems = [
+  {
+    kicker: "Aero ativa",
+    title: "Superficie viva em alta velocidade",
+    copy: "Dutos ocultos, asa adaptativa e difusor variavel ajustam a pressao do ar como se o carro respirasse antes da curva.",
+    metric: "420 kg",
+    label: "carga simulada",
+  },
+  {
+    kicker: "Propulsao",
+    title: "Torque eletrico antes do rugido",
+    copy: "O eixo dianteiro eletrificado corrige a entrada da curva enquanto o V8 central entrega a pancada final na reta.",
+    metric: "2.4 s",
+    label: "0-100 km/h",
+  },
+  {
+    kicker: "Software",
+    title: "Modo pista com memoria muscular",
+    copy: "Telemetria, freio regenerativo e vetorizacao de torque aprendem o tracado e devolvem controle sem roubar drama.",
+    metric: "1000 Hz",
+    label: "leitura dinamica",
+  },
+];
+
+const atelierSteps = [
+  "Escaneamento 3D do cockpit do cliente",
+  "Laminacao manual do carbono aparente",
+  "Cabine em couro tecnico e aluminio frio",
+  "Shakedown noturno antes da entrega",
+];
+
+const seriesDetails = [
+  ["01", "serie fundadora"],
+  ["40", "unidades numeradas"],
+  ["6", "meses de calibracao"],
+  ["1", "engenheiro dedicado"],
+];
+
+const ownershipMoments = [
+  "Entrega privada em pista fechada",
+  "Ajuste fino de direcao, pedal e mapa hibrido",
+  "Relatorio cinematico da primeira volta",
+  "Convite para o Nebula Night Run anual",
+];
+
 type PointerState = {
   x: number;
   y: number;
@@ -457,15 +502,15 @@ export default function Home() {
           <a href="#atelier">Atelier</a>
           <a href="#engineering">Engenharia</a>
           <a href="#series">Serie 01</a>
-          <a href="#vision">Visao</a>
+          <a href="#experience">Experiencia</a>
         </nav>
-        <a className="nav-cta" href="#vision">
-          Configurar Serie 01
+        <a className="nav-cta" href="#request">
+          Entrar no programa
         </a>
       </header>
 
       <section className="hero-layout" id="top">
-        <div className="product-tag" id="series">
+        <div className="product-tag">
           <p>Montadora de hipercarros</p>
           <h1>NEBULA-01</h1>
           <span>Carbono exposto. Propulsao hibrida. Assinatura vermelha.</span>
@@ -497,6 +542,132 @@ export default function Home() {
           </div>
         </aside>
       </section>
+
+      <div className="storyline" aria-label="Experiencia Nebula Garage">
+        <section
+          className="section engineering-section"
+          id="engineering"
+          aria-labelledby="engineering-title"
+        >
+          <div className="section-heading">
+            <p className="eyebrow">Engenharia emocional</p>
+            <h2 id="engineering-title">
+              Um hipercarro que parece uma sombra ate decidir atacar.
+            </h2>
+            <span>
+              Cada sistema foi desenhado para criar contraste: silencio,
+              precisao, brutalidade e uma assinatura vermelha que aparece como
+              uma faisca no escuro.
+            </span>
+          </div>
+
+          <div className="systems-grid">
+            {engineeringSystems.map((system) => (
+              <article className="system-card" key={system.kicker}>
+                <p>{system.kicker}</p>
+                <h3>{system.title}</h3>
+                <span>{system.copy}</span>
+                <strong>{system.metric}</strong>
+                <small>{system.label}</small>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="section atelier-section"
+          id="atelier"
+          aria-labelledby="atelier-title"
+        >
+          <div className="atelier-visual" aria-hidden="true">
+            <span className="atelier-image" />
+            <div className="scanline" />
+          </div>
+
+          <div className="atelier-copy">
+            <p className="eyebrow">Atelier orbital</p>
+            <h2 id="atelier-title">Cada unidade nasce como uma peca unica.</h2>
+            <p>
+              A Nebula Garage trata configuracao como ritual: proporcao do
+              assento, textura do carbono, tom do vermelho e resposta do pedal
+              sao refinados em uma sala escura, com o carro aceso por linhas de
+              luz.
+            </p>
+            <div className="atelier-steps">
+              {atelierSteps.map((step, index) => (
+                <span key={step}>
+                  <strong>{String(index + 1).padStart(2, "0")}</strong>
+                  {step}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="section series-section"
+          id="series"
+          aria-labelledby="series-title"
+        >
+          <div className="series-intro">
+            <p className="eyebrow">Serie 01</p>
+            <h2 id="series-title">Quarenta carros. Nenhuma repeticao.</h2>
+          </div>
+
+          <div className="series-board">
+            <div className="series-number" aria-hidden="true">
+              40
+            </div>
+            <div className="series-copy">
+              <p>
+                A primeira serie Nebula existe para virar referencia: uma
+                colecao curta, obsessiva e feita para clientes que querem
+                presenca antes mesmo de ligar o motor.
+              </p>
+              <div className="series-detail-grid">
+                {seriesDetails.map(([value, label]) => (
+                  <span key={label}>
+                    <strong>{value}</strong>
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="section experience-section"
+          id="experience"
+          aria-labelledby="experience-title"
+        >
+          <div className="experience-copy">
+            <p className="eyebrow">Experiencia de posse</p>
+            <h2 id="experience-title">
+              O primeiro contato precisa parecer uma cena de cinema.
+            </h2>
+            <p>
+              O cliente nao recebe apenas um carro. Recebe uma narrativa
+              pessoal, calibrada para transformar cada entrega, cada volta e
+              cada noite de pista em memoria.
+            </p>
+          </div>
+
+          <div className="ownership-list">
+            {ownershipMoments.map((moment) => (
+              <span key={moment}>{moment}</span>
+            ))}
+          </div>
+        </section>
+
+        <section className="final-cta" id="request" aria-labelledby="request-title">
+          <p className="eyebrow">Convite Nebula</p>
+          <h2 id="request-title">Entre no programa antes da luz vermelha apagar.</h2>
+          <a className="final-link" href="mailto:atelier@nebulagarage.example">
+            Solicitar acesso privado
+          </a>
+        </section>
+      </div>
     </main>
   );
 }

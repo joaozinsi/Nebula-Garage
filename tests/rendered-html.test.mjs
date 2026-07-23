@@ -38,7 +38,10 @@ test("server-renders the Nebula Garage landing page", async () => {
   );
   assert.match(html, /NEBULA-01/);
   assert.match(html, /Visao da empresa/);
-  assert.match(html, /Configurar Serie 01/);
+  assert.match(html, /Engenharia emocional/);
+  assert.match(html, /Atelier orbital/);
+  assert.match(html, /Experiencia de posse/);
+  assert.match(html, /Entrar no programa/);
   assert.doesNotMatch(
     html,
     /codex-preview|SkeletonPreview|react-loading-skeleton/,
