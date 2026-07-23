@@ -119,6 +119,7 @@ a {
     radial-gradient(ellipse at center, rgba(255, 21, 56, 0.12), transparent 68%),
     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   content: "";
+  display: none;
   filter: blur(22px);
   height: 118px;
   opacity: 0;
@@ -142,9 +143,7 @@ a {
 }
 
 .ignition-headlight {
-  filter:
-    drop-shadow(0 0 14px rgba(255, 255, 255, 0.55))
-    drop-shadow(0 0 34px rgba(190, 224, 255, 0.34));
+  filter: none;
   height: 92px;
   opacity: 0;
   overflow: visible;
@@ -155,6 +154,7 @@ a {
 .ignition-headlight::before,
 .ignition-headlight::after {
   content: "";
+  display: none;
   position: absolute;
 }
 
@@ -176,9 +176,7 @@ a {
     transparent 100%
   );
   clip-path: polygon(0 60%, 7% 26%, 82% 0, 100% 20%, 96% 58%, 9% 100%);
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.9))
-    drop-shadow(0 0 30px rgba(206, 232, 255, 0.7));
+  filter: none;
   height: 12px;
   left: 0;
   top: 12px;
@@ -196,9 +194,7 @@ a {
     transparent 100%
   );
   clip-path: polygon(0 28%, 15% 66%, 70% 68%, 100% 0, 95% 52%, 72% 100%, 13% 100%);
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.86))
-    drop-shadow(0 0 30px rgba(194, 228, 255, 0.66));
+  filter: none;
   height: 9px;
   left: 7%;
   top: 47px;
@@ -221,68 +217,24 @@ a {
   width: 29%;
 }
 
-.headlight-left::before,
-.headlight-right::before {
-  background:
-    linear-gradient(104deg, rgba(255, 255, 255, 0.22), transparent 30%),
-    radial-gradient(circle at 80% 55%, rgba(255, 255, 255, 0.18), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.76));
-  clip-path: polygon(0 48%, 11% 18%, 74% 2%, 100% 24%, 94% 72%, 24% 98%, 0 72%);
-  height: 66px;
-  top: 4px;
-  width: 112%;
-}
-
-.headlight-left::after,
-.headlight-right::after {
-  background:
-    radial-gradient(circle, #ffffff 0 18%, rgba(255, 255, 255, 0.92) 22% 34%, rgba(202, 234, 255, 0.44) 48%, transparent 70%),
-    repeating-radial-gradient(circle, transparent 0 6px, rgba(255, 255, 255, 0.34) 7px 8px, transparent 9px 11px);
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  border-radius: 50%;
-  box-shadow:
-    0 0 18px rgba(255, 255, 255, 0.9),
-    0 0 48px rgba(199, 230, 255, 0.72),
-    0 0 84px rgba(255, 255, 255, 0.36);
-  height: 42px;
-  top: 20px;
-  width: 42px;
-}
-
 .headlight-left i:last-child {
   left: 6%;
 }
 
-.headlight-left::before {
-  left: -5%;
-}
-
 .headlight-left i:first-child,
-.headlight-left i:last-child,
-.headlight-left::before {
+.headlight-left i:last-child {
   transform: scaleX(-1);
-}
-
-.headlight-left::after {
-  left: 12%;
 }
 
 .headlight-right i:last-child {
   left: 7%;
 }
 
-.headlight-right::before {
-  right: -5%;
-}
-
-.headlight-right::after {
-  right: 12%;
-}
-
 .ignition-beam {
   background:
     radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24), transparent 64%),
     linear-gradient(96deg, transparent, rgba(255, 255, 255, 0.22), rgba(255, 21, 56, 0.08), transparent);
+  display: none;
   filter: blur(18px);
   height: 26%;
   opacity: 0;

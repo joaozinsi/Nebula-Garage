@@ -61,7 +61,7 @@ test("removes starter-only preview assets", async () => {
   assert.match(css, /headlight-left-on/);
   assert.match(css, /--ignition-duration: 8\.55s/);
   assert.match(css, /clip-path: polygon/);
-  assert.match(css, /repeating-radial-gradient\(circle/);
+  assert.doesNotMatch(css, /repeating-radial-gradient\(circle/);
   assert.match(page, /@react-three\/fiber/);
   assert.match(page, /prefersReducedMotion \? 7600 : 8600/);
   assert.match(page, /nebula-hypercar\.png/);
