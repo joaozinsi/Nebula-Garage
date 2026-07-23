@@ -154,15 +154,32 @@ a {
 }
 
 .outline-main {
-  stroke-width: 3.4;
+  stroke-width: 2.9;
 }
 
 .outline-detail {
-  stroke-width: 2.1;
+  stroke-width: 1.65;
 }
 
 .outline-accent {
   stroke-width: 1.7;
+}
+
+.outline-fine {
+  stroke-width: 1.05;
+}
+
+.car-outline-base .outline-fine {
+  filter:
+    drop-shadow(0 0 5px rgba(255, 21, 56, 0.68))
+    drop-shadow(0 0 16px rgba(255, 21, 56, 0.32));
+}
+
+.car-outline-runner .outline-fine {
+  filter:
+    drop-shadow(0 0 8px rgba(255, 21, 56, 0.86))
+    drop-shadow(0 0 26px rgba(255, 21, 56, 0.5));
+  stroke-dasharray: 0.035 0.965;
 }
 
 @keyframes ignition-fade {
@@ -1197,6 +1214,10 @@ a {
     max-height: 42svh;
     transform: translate(-50%, -50%);
     width: 94vw;
+  }
+
+  .outline-fine {
+    stroke-width: 0.8;
   }
 }
 
