@@ -1,0 +1,460 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020202;
+  --foreground: #f7f7f7;
+  --muted: #a8a8a8;
+  --line: rgba(255, 255, 255, 0.16);
+  --red: #ff1538;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-shell {
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+}
+
+.site-shell::before {
+  background:
+    radial-gradient(circle at 50% 42%, transparent 0, transparent 32%, rgba(0, 0, 0, 0.8) 78%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.86), transparent 24%, transparent 72%, rgba(0, 0, 0, 0.82)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.36), transparent 45%, rgba(0, 0, 0, 0.92));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.site-shell::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.034) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.canvas-stage {
+  inset: 0;
+  position: absolute;
+  z-index: 0;
+}
+
+.canvas-stage canvas {
+  display: block;
+  touch-action: none;
+}
+
+.topbar {
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)),
+    rgba(4, 4, 4, 0.58);
+  backdrop-filter: blur(22px) saturate(1.35);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: auto 1fr auto;
+  left: 32px;
+  min-height: 58px;
+  padding: 0 14px 0 18px;
+  position: fixed;
+  right: 32px;
+  top: 24px;
+  z-index: 5;
+}
+
+.brand {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 800;
+  gap: 10px;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  align-items: center;
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  color: #ffffff;
+  display: inline-flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+  height: 32px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 32px;
+}
+
+.brand-mark::after {
+  background: var(--red);
+  bottom: 6px;
+  content: "";
+  height: 2px;
+  left: 7px;
+  position: absolute;
+  right: 7px;
+}
+
+.primary-nav {
+  align-items: center;
+  color: #dcdcdc;
+  display: flex;
+  font-size: 0.78rem;
+  font-weight: 650;
+  gap: 24px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.primary-nav a {
+  opacity: 0.72;
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.primary-nav a:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.nav-cta {
+  align-items: center;
+  border: 1px solid rgba(255, 21, 56, 0.68);
+  border-radius: 6px;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  text-transform: uppercase;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background: rgba(255, 21, 56, 0.14);
+  box-shadow: 0 0 26px rgba(255, 21, 56, 0.24);
+  transform: translateY(-1px);
+}
+
+.hero-layout {
+  align-items: end;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  min-height: 100svh;
+  padding: 112px 40px 40px;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+
+.product-tag {
+  align-self: end;
+  margin-bottom: 28px;
+  max-width: 420px;
+  pointer-events: auto;
+}
+
+.product-tag p {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.product-tag h1 {
+  color: #ffffff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 4.65rem;
+  font-weight: 700;
+  line-height: 0.92;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+
+.product-tag span {
+  color: #d9d9d9;
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 330px;
+}
+
+.vision-card {
+  align-self: end;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.045) 42%, rgba(255, 21, 56, 0.1)),
+    rgba(6, 6, 6, 0.54);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 21, 56, 0.22);
+  justify-self: end;
+  max-width: 440px;
+  overflow: hidden;
+  padding: 24px;
+  pointer-events: auto;
+  position: relative;
+}
+
+.vision-card::before {
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent);
+  content: "";
+  height: 1px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: 0;
+}
+
+.vision-card::after {
+  background: linear-gradient(90deg, var(--red), transparent);
+  bottom: 0;
+  content: "";
+  height: 2px;
+  left: 0;
+  opacity: 0.8;
+  position: absolute;
+  width: 52%;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.vision-card h2 {
+  color: #ffffff;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.vision-card p:not(.eyebrow) {
+  color: #d8d8d8;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.spec-grid {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+.spec-grid span {
+  color: var(--muted);
+  display: grid;
+  font-size: 0.72rem;
+  gap: 5px;
+  line-height: 1.2;
+}
+
+.spec-grid strong {
+  color: #ffffff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    gap: 14px;
+    left: 18px;
+    right: 18px;
+    top: 16px;
+  }
+
+  .primary-nav {
+    gap: 14px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    padding: 96px 18px 20px;
+  }
+
+  .product-tag {
+    align-self: start;
+    margin: 36px 0 0;
+    max-width: 340px;
+  }
+
+  .product-tag h1 {
+    font-size: 3rem;
+  }
+
+  .vision-card {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-shell::before {
+    background:
+      radial-gradient(circle at 50% 32%, transparent 0, transparent 24%, rgba(0, 0, 0, 0.84) 70%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 38%, rgba(0, 0, 0, 0.96));
+  }
+
+  .topbar {
+    grid-template-columns: 1fr auto;
+    min-height: 54px;
+    padding: 0 10px 0 12px;
+  }
+
+  .brand {
+    font-size: 0.78rem;
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  .nav-cta {
+    font-size: 0;
+    min-height: 34px;
+    padding: 0;
+    width: 42px;
+  }
+
+  .nav-cta::before {
+    content: "01";
+    font-size: 0.78rem;
+  }
+
+  .hero-layout {
+    align-content: space-between;
+    gap: 20px;
+    padding: 88px 14px 16px;
+  }
+
+  .product-tag {
+    margin-top: 18px;
+    max-width: 300px;
+  }
+
+  .product-tag p {
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+  }
+
+  .product-tag h1 {
+    font-size: 2.42rem;
+    line-height: 0.96;
+  }
+
+  .product-tag span {
+    font-size: 0.88rem;
+    max-width: 260px;
+  }
+
+  .vision-card {
+    padding: 18px;
+  }
+
+  .vision-card h2 {
+    font-size: 1.56rem;
+    line-height: 1.12;
+  }
+
+  .vision-card p:not(.eyebrow) {
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  .spec-grid {
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .spec-grid strong {
+    font-size: 1.05rem;
+  }
+
+  .spec-grid span {
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
