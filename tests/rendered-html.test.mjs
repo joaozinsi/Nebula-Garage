@@ -37,6 +37,7 @@ test("server-renders the Nebula Garage landing page", async () => {
     /<title>Nebula Garage \| Montadora de Hipercarros<\/title>/i,
   );
   assert.match(html, /NEBULA-01/);
+  assert.match(html, /ignition-intro/);
   assert.match(html, /Visao da empresa/);
   assert.match(html, /Engenharia emocional/);
   assert.match(html, /Atelier orbital/);
@@ -57,6 +58,7 @@ test("removes starter-only preview assets", async () => {
   ]);
 
   assert.match(css, /canvas-stage/);
+  assert.match(css, /headlight-left-on/);
   assert.match(page, /@react-three\/fiber/);
   assert.match(page, /nebula-hypercar\.png/);
   assert.match(layout, /lang="pt-BR"/);

@@ -486,9 +486,48 @@ function HypercarCanvas() {
   );
 }
 
+function IgnitionIntro() {
+  return (
+    <div className="ignition-intro" aria-hidden="true">
+      <div className="ignition-rig">
+        <span className="ignition-beam beam-left" />
+        <span className="ignition-beam beam-right" />
+        <span className="ignition-headlight headlight-left">
+          <i />
+          <i />
+        </span>
+        <span className="ignition-headlight headlight-right">
+          <i />
+          <i />
+        </span>
+        <span className="ignition-hood" />
+        <span className="ignition-redline" />
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const introTimer = window.setTimeout(
+      () => setShowIntro(false),
+      prefersReducedMotion ? 2600 : 3600,
+    );
+
+    return () => {
+      window.clearTimeout(introTimer);
+    };
+  }, []);
+
   return (
     <main className="site-shell">
+      {showIntro ? <IgnitionIntro /> : null}
+
       <div aria-hidden="true" className="canvas-stage">
         <HypercarCanvas />
       </div>
