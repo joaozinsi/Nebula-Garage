@@ -486,6 +486,76 @@ function HypercarCanvas() {
   );
 }
 
+const carContourLines = [
+  {
+    className: "outline-main",
+    d: "M42 421 C86 402 108 361 148 329 C190 295 242 279 318 275 C356 272 388 271 420 273 C493 203 607 158 740 154 C839 151 922 183 998 240 C1058 239 1115 252 1164 278 C1188 291 1198 309 1200 331",
+  },
+  {
+    className: "outline-main",
+    d: "M34 422 C145 438 283 438 412 422 C474 440 584 449 730 446 C778 445 811 432 835 406 C892 421 983 419 1067 408 C1118 402 1164 412 1194 433",
+  },
+  {
+    className: "outline-detail",
+    d: "M149 352 C231 343 325 334 433 323 C507 315 565 294 628 263",
+  },
+  {
+    className: "outline-detail",
+    d: "M350 272 C436 202 551 166 704 164 C809 166 891 196 956 249",
+  },
+  {
+    className: "outline-detail",
+    d: "M509 226 C588 188 687 184 778 210 C836 227 884 254 926 288",
+  },
+  {
+    className: "outline-detail",
+    d: "M394 351 C451 315 524 297 614 302 C593 330 539 351 459 360 C429 362 408 359 394 351",
+  },
+  {
+    className: "outline-accent",
+    d: "M445 330 C494 316 551 313 605 321 C579 338 524 349 464 347",
+  },
+  {
+    className: "outline-detail",
+    d: "M778 302 C838 280 912 284 976 312 C943 348 882 367 804 368 C782 352 774 326 778 302",
+  },
+  {
+    className: "outline-accent",
+    d: "M832 399 C908 397 1003 385 1075 366 M897 414 C966 414 1043 404 1094 384",
+  },
+  {
+    className: "outline-detail",
+    d: "M569 421 C573 356 621 307 685 305 C749 304 796 350 806 419",
+  },
+  {
+    className: "outline-detail",
+    d: "M1005 408 C1017 347 1068 315 1121 322 C1167 329 1192 364 1193 413",
+  },
+  {
+    className: "outline-accent",
+    d: "M945 239 C1004 215 1082 205 1161 204 M1048 226 L1190 197",
+  },
+  {
+    className: "outline-detail",
+    d: "M45 408 C64 388 73 354 89 332 M73 423 C77 396 82 365 92 339",
+  },
+  {
+    className: "outline-accent",
+    d: "M1164 301 C1181 299 1192 305 1199 315 C1188 322 1175 320 1162 314",
+  },
+] as const;
+
+function CarContourLines() {
+  return carContourLines.map(({ className, d }, index) => (
+    <path
+      className={`car-outline-line ${className}`}
+      d={d}
+      key={`${className}-${index}`}
+      pathLength={1}
+    />
+  ));
+}
+
 function IgnitionIntro() {
   return (
     <div className="ignition-intro" aria-hidden="true">
@@ -496,98 +566,10 @@ function IgnitionIntro() {
           viewBox="0 0 1200 520"
         >
           <g className="car-outline-base">
-            <path
-              className="car-outline-line outline-main"
-              d="M54 373 C116 330 184 291 276 268 C350 212 467 151 640 139 C782 129 892 164 1010 238 C1076 238 1136 259 1170 304"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-main"
-              d="M74 389 C181 421 334 425 470 398 C577 431 771 434 933 407 C1028 389 1114 384 1176 401"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M360 256 C454 188 565 160 690 164 C786 168 874 195 945 248"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M492 218 C581 181 704 181 805 216 C849 231 884 250 914 274"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M118 404 C214 431 345 433 462 414 C642 455 843 452 1012 420"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M503 401 C514 334 570 290 638 292 C708 295 753 348 752 414"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M908 397 C923 336 977 302 1037 310 C1092 319 1130 359 1131 416"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-accent"
-              d="M740 306 C796 275 866 272 928 300 C890 333 828 352 748 352"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-accent"
-              d="M956 229 C1008 205 1080 191 1158 190 M1040 211 L1186 185"
-              pathLength={1}
-            />
+            <CarContourLines />
           </g>
           <g className="car-outline-runner">
-            <path
-              className="car-outline-line outline-main"
-              d="M54 373 C116 330 184 291 276 268 C350 212 467 151 640 139 C782 129 892 164 1010 238 C1076 238 1136 259 1170 304"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-main"
-              d="M74 389 C181 421 334 425 470 398 C577 431 771 434 933 407 C1028 389 1114 384 1176 401"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M360 256 C454 188 565 160 690 164 C786 168 874 195 945 248"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M492 218 C581 181 704 181 805 216 C849 231 884 250 914 274"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M118 404 C214 431 345 433 462 414 C642 455 843 452 1012 420"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M503 401 C514 334 570 290 638 292 C708 295 753 348 752 414"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-detail"
-              d="M908 397 C923 336 977 302 1037 310 C1092 319 1130 359 1131 416"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-accent"
-              d="M740 306 C796 275 866 272 928 300 C890 333 828 352 748 352"
-              pathLength={1}
-            />
-            <path
-              className="car-outline-line outline-accent"
-              d="M956 229 C1008 205 1080 191 1158 190 M1040 211 L1186 185"
-              pathLength={1}
-            />
+            <CarContourLines />
           </g>
         </svg>
       </div>
