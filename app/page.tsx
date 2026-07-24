@@ -503,6 +503,9 @@ function IgnitionIntro() {
     <div className="ignition-intro" aria-hidden="true">
       <div className="ignition-rig">
         <div className="neon-sketch" role="presentation">
+          <span className="neon-sketch-runner neon-runner-detail" />
+          <span className="neon-sketch-runner neon-runner-strong" />
+          <span className="neon-sketch-runner neon-runner-strong neon-runner-return" />
           {neonSketchLayers.map(({ className, src }) => (
             <Image
               alt=""
@@ -532,7 +535,7 @@ export default function Home() {
     ).matches;
     const introTimer = window.setTimeout(
       () => setShowIntro(false),
-      prefersReducedMotion ? 7600 : 8600,
+      prefersReducedMotion ? 9000 : 12850,
     );
 
     return () => {

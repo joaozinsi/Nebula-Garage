@@ -6,7 +6,7 @@
   --muted: #a8a8a8;
   --line: rgba(255, 255, 255, 0.16);
   --red: #ff1538;
-  --ignition-duration: 8.55s;
+  --ignition-duration: 12.8s;
 }
 
 @theme inline {
@@ -126,8 +126,7 @@ a {
 }
 
 .neon-sketch-layer {
-  animation: neon-sketch-reveal var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  clip-path: inset(0 100% 0 0);
+  animation: neon-sketch-complete var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
   display: block;
   height: 100%;
   inset: 0;
@@ -138,23 +137,109 @@ a {
   position: absolute;
   user-select: none;
   width: 100%;
+  z-index: 3;
 }
 
 .neon-sketch-detail {
-  --neon-line-opacity: 0.48;
-  --neon-mid-opacity: 0.22;
+  --neon-line-opacity: 0.5;
+  --neon-mid-opacity: 0.18;
   filter:
     drop-shadow(0 0 4px rgba(255, 21, 56, 0.42))
     drop-shadow(0 0 16px rgba(255, 21, 56, 0.22));
 }
 
 .neon-sketch-strong {
-  --neon-line-opacity: 0.82;
-  --neon-mid-opacity: 0.4;
+  --neon-line-opacity: 0.92;
+  --neon-mid-opacity: 0.36;
   filter:
-    drop-shadow(0 0 8px rgba(255, 21, 56, 0.84))
-    drop-shadow(0 0 24px rgba(255, 21, 56, 0.56))
-    drop-shadow(0 0 48px rgba(255, 21, 56, 0.28));
+    drop-shadow(0 0 9px rgba(255, 21, 56, 0.88))
+    drop-shadow(0 0 28px rgba(255, 21, 56, 0.62))
+    drop-shadow(0 0 56px rgba(255, 21, 56, 0.3));
+}
+
+.neon-sketch-runner {
+  animation: neon-contour-run var(--ignition-duration) cubic-bezier(0.7, 0, 0.17, 1) forwards;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 4%,
+      rgba(255, 21, 56, 0.1) 6%,
+      rgba(255, 255, 255, 0.88) 7.2%,
+      rgba(255, 21, 56, 0.95) 8.5%,
+      transparent 13%,
+      transparent 32%,
+      rgba(255, 21, 56, 0.12) 35%,
+      rgba(255, 255, 255, 0.96) 36.4%,
+      rgba(255, 21, 56, 1) 38%,
+      transparent 44%,
+      transparent 62%,
+      rgba(255, 21, 56, 0.1) 65%,
+      rgba(255, 255, 255, 0.86) 66.5%,
+      rgba(255, 21, 56, 0.92) 68%,
+      transparent 74%,
+      transparent 100%
+    );
+  background-position: 135% 0;
+  background-size: 230% 100%;
+  display: block;
+  inset: 0;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  z-index: 2;
+}
+
+.neon-runner-detail {
+  animation-name: neon-contour-run-detail;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 21, 56, 0.54))
+    drop-shadow(0 0 20px rgba(255, 21, 56, 0.3));
+  mask-image: url("/assets/nebula-sketch-neon-detail.png");
+  -webkit-mask-image: url("/assets/nebula-sketch-neon-detail.png");
+}
+
+.neon-runner-strong {
+  background-size: 210% 100%;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 21, 56, 0.98))
+    drop-shadow(0 0 34px rgba(255, 21, 56, 0.76))
+    drop-shadow(0 0 72px rgba(255, 21, 56, 0.36));
+  mask-image: url("/assets/nebula-sketch-neon-strong.png");
+  -webkit-mask-image: url("/assets/nebula-sketch-neon-strong.png");
+}
+
+.neon-runner-return {
+  animation-name: neon-contour-run-return;
+  background:
+    linear-gradient(
+      270deg,
+      transparent 0%,
+      transparent 5%,
+      rgba(255, 21, 56, 0.1) 7%,
+      rgba(255, 255, 255, 0.84) 8.3%,
+      rgba(255, 21, 56, 0.94) 9.8%,
+      transparent 15%,
+      transparent 34%,
+      rgba(255, 21, 56, 0.12) 37%,
+      rgba(255, 255, 255, 0.88) 38.6%,
+      rgba(255, 21, 56, 0.96) 40%,
+      transparent 46%,
+      transparent 63%,
+      rgba(255, 21, 56, 0.1) 66%,
+      rgba(255, 255, 255, 0.82) 67.5%,
+      rgba(255, 21, 56, 0.9) 69%,
+      transparent 75%,
+      transparent 100%
+    );
+  background-position: -120% 0;
 }
 
 .neon-sketch-scan {
@@ -195,47 +280,174 @@ a {
   }
 }
 
-@keyframes neon-sketch-reveal {
+@keyframes neon-contour-run-detail {
   0%,
-  12% {
-    clip-path: inset(0 100% 0 0);
+  8% {
+    background-position: 135% 0;
     opacity: 0;
   }
 
-  30% {
-    opacity: var(--neon-mid-opacity);
+  14% {
+    opacity: 0.42;
+  }
+
+  38% {
+    background-position: 28% 0;
+    opacity: 0.74;
+  }
+
+  55% {
+    background-position: -74% 0;
+    opacity: 0.28;
+  }
+
+  64% {
+    background-position: 128% 0;
+    opacity: 0.1;
+  }
+
+  74% {
+    opacity: 0.58;
+  }
+
+  84% {
+    background-position: -56% 0;
+    opacity: 0.46;
+  }
+
+  90%,
+  100% {
+    background-position: -82% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes neon-contour-run {
+  0%,
+  9% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+
+  16% {
+    opacity: 0.95;
+  }
+
+  42% {
+    background-position: 8% 0;
+    opacity: 0.92;
+  }
+
+  59% {
+    background-position: -86% 0;
+    opacity: 0.14;
+  }
+
+  68% {
+    background-position: 118% 0;
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 0.82;
+  }
+
+  84% {
+    background-position: -42% 0;
+    opacity: 0.34;
+  }
+
+  90%,
+  100% {
+    background-position: -72% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes neon-contour-run-return {
+  0%,
+  25% {
+    background-position: -125% 0;
+    opacity: 0;
+  }
+
+  32% {
+    opacity: 0.76;
+  }
+
+  53% {
+    background-position: 12% 0;
+    opacity: 0.84;
+  }
+
+  68% {
+    background-position: 126% 0;
+    opacity: 0.12;
   }
 
   76% {
-    clip-path: inset(0 0 0 0);
-    opacity: var(--neon-line-opacity);
+    background-position: -80% 0;
+    opacity: 0;
+  }
+
+  82% {
+    opacity: 0.55;
+  }
+
+  89% {
+    background-position: 88% 0;
+    opacity: 0.18;
+  }
+
+  94%,
+  100% {
+    background-position: 118% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes neon-sketch-complete {
+  0%,
+  68% {
+    opacity: 0;
+    transform: scale(0.997);
+  }
+
+  74% {
+    opacity: var(--neon-mid-opacity);
+  }
+
+  82% {
+    opacity: calc(var(--neon-line-opacity) * 0.92);
+    transform: scale(1);
   }
 
   92% {
-    clip-path: inset(0 0 0 0);
     opacity: var(--neon-line-opacity);
+    transform: scale(1);
   }
 
   100% {
-    clip-path: inset(0 0 0 0);
     opacity: 0;
+    transform: scale(1);
   }
 }
 
 @keyframes neon-sketch-scan {
   0%,
-  10% {
+  8% {
     left: -30%;
     opacity: 0;
   }
 
-  22% {
-    opacity: 0.32;
+  14%,
+  68% {
+    opacity: 0.22;
   }
 
   78% {
     left: 104%;
-    opacity: 0.36;
+    opacity: 0.28;
   }
 
   88%,
@@ -1216,7 +1428,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --ignition-duration: 7.35s;
+    --ignition-duration: 8.4s;
   }
 
   *,
@@ -1227,6 +1439,7 @@ a {
   }
 
   .neon-sketch-layer,
+  .neon-sketch-runner,
   .neon-sketch-scan {
     animation-duration: var(--ignition-duration);
   }

@@ -58,14 +58,15 @@ test("removes starter-only preview assets", async () => {
   ]);
 
   assert.match(css, /canvas-stage/);
-  assert.match(css, /neon-sketch-reveal/);
+  assert.match(css, /neon-contour-run/);
+  assert.match(css, /neon-sketch-complete/);
   assert.match(css, /neon-sketch-scan/);
-  assert.match(css, /--ignition-duration: 8\.55s/);
+  assert.match(css, /--ignition-duration: 12\.8s/);
   assert.match(page, /nebula-sketch-neon-detail\.png/);
   assert.match(page, /nebula-sketch-neon-strong\.png/);
   assert.doesNotMatch(page, /ignition-headlight|headlight-left|headlight-right/);
   assert.match(page, /@react-three\/fiber/);
-  assert.match(page, /prefersReducedMotion \? 7600 : 8600/);
+  assert.match(page, /prefersReducedMotion \? 9000 : 12850/);
   assert.match(page, /nebula-hypercar\.png/);
   assert.match(layout, /lang="pt-BR"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
