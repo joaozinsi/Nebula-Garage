@@ -58,10 +58,11 @@ test("removes starter-only preview assets", async () => {
   ]);
 
   assert.match(css, /canvas-stage/);
-  assert.match(css, /car-outline-draw/);
-  assert.match(css, /car-outline-run/);
+  assert.match(css, /neon-sketch-reveal/);
+  assert.match(css, /neon-sketch-scan/);
   assert.match(css, /--ignition-duration: 8\.55s/);
-  assert.match(page, /car-outline-svg/);
+  assert.match(page, /nebula-sketch-neon-detail\.png/);
+  assert.match(page, /nebula-sketch-neon-strong\.png/);
   assert.doesNotMatch(page, /ignition-headlight|headlight-left|headlight-right/);
   assert.match(page, /@react-three\/fiber/);
   assert.match(page, /prefersReducedMotion \? 7600 : 8600/);
@@ -75,5 +76,11 @@ test("removes starter-only preview assets", async () => {
   );
 
   await access(new URL("public/assets/nebula-hypercar.png", templateRoot));
+  await access(
+    new URL("public/assets/nebula-sketch-neon-detail.png", templateRoot),
+  );
+  await access(
+    new URL("public/assets/nebula-sketch-neon-strong.png", templateRoot),
+  );
   await assert.rejects(access(previewRoot));
 });

@@ -111,9 +111,10 @@ a {
   width: min(88vw, 1120px);
 }
 
-.car-outline-svg {
-  aspect-ratio: 1200 / 520;
+.neon-sketch {
+  aspect-ratio: 823 / 462;
   height: auto;
+  isolation: isolate;
   left: 50%;
   max-height: 58svh;
   max-width: 1180px;
@@ -121,65 +122,61 @@ a {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(92vw, 1180px);
+  width: min(94vw, 1180px);
 }
 
-.car-outline-line {
-  fill: none;
-  stroke: var(--red);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.car-outline-base .car-outline-line {
-  animation: car-outline-draw var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
-  filter:
-    drop-shadow(0 0 8px rgba(255, 21, 56, 0.78))
-    drop-shadow(0 0 26px rgba(255, 21, 56, 0.42));
+.neon-sketch-layer {
+  animation: neon-sketch-reveal var(--ignition-duration) cubic-bezier(0.77, 0, 0.18, 1) forwards;
+  clip-path: inset(0 100% 0 0);
+  display: block;
+  height: 100%;
+  inset: 0;
+  mix-blend-mode: screen;
+  object-fit: contain;
   opacity: 0;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  pointer-events: none;
+  position: absolute;
+  user-select: none;
+  width: 100%;
 }
 
-.car-outline-runner .car-outline-line {
-  animation: car-outline-run var(--ignition-duration) cubic-bezier(0.74, 0, 0.16, 1) forwards;
+.neon-sketch-detail {
+  --neon-line-opacity: 0.48;
+  --neon-mid-opacity: 0.22;
   filter:
-    drop-shadow(0 0 12px rgba(255, 21, 56, 0.95))
-    drop-shadow(0 0 42px rgba(255, 21, 56, 0.78));
+    drop-shadow(0 0 4px rgba(255, 21, 56, 0.42))
+    drop-shadow(0 0 16px rgba(255, 21, 56, 0.22));
+}
+
+.neon-sketch-strong {
+  --neon-line-opacity: 0.82;
+  --neon-mid-opacity: 0.4;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 21, 56, 0.84))
+    drop-shadow(0 0 24px rgba(255, 21, 56, 0.56))
+    drop-shadow(0 0 48px rgba(255, 21, 56, 0.28));
+}
+
+.neon-sketch-scan {
+  animation: neon-sketch-scan var(--ignition-duration) cubic-bezier(0.74, 0, 0.16, 1) forwards;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 21, 56, 0.04),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 21, 56, 0.26),
+    transparent
+  );
+  bottom: -10%;
+  filter: blur(12px);
+  left: -30%;
+  mix-blend-mode: screen;
   opacity: 0;
-  stroke: var(--red);
-  stroke-dasharray: 0.05 0.95;
-  stroke-dashoffset: 1;
-}
-
-.outline-main {
-  stroke-width: 2.9;
-}
-
-.outline-detail {
-  stroke-width: 1.65;
-}
-
-.outline-accent {
-  stroke-width: 1.7;
-}
-
-.outline-fine {
-  stroke-width: 1.05;
-}
-
-.car-outline-base .outline-fine {
-  filter:
-    drop-shadow(0 0 5px rgba(255, 21, 56, 0.68))
-    drop-shadow(0 0 16px rgba(255, 21, 56, 0.32));
-}
-
-.car-outline-runner .outline-fine {
-  filter:
-    drop-shadow(0 0 8px rgba(255, 21, 56, 0.86))
-    drop-shadow(0 0 26px rgba(255, 21, 56, 0.5));
-  stroke-dasharray: 0.035 0.965;
+  position: absolute;
+  top: -10%;
+  transform: skewX(-12deg);
+  width: 13%;
+  z-index: 2;
 }
 
 @keyframes ignition-fade {
@@ -198,53 +195,53 @@ a {
   }
 }
 
-@keyframes car-outline-draw {
+@keyframes neon-sketch-reveal {
   0%,
   12% {
+    clip-path: inset(0 100% 0 0);
     opacity: 0;
-    stroke-dashoffset: 1;
   }
 
   30% {
-    opacity: 0.55;
+    opacity: var(--neon-mid-opacity);
   }
 
   76% {
-    opacity: 1;
-    stroke-dashoffset: 0;
+    clip-path: inset(0 0 0 0);
+    opacity: var(--neon-line-opacity);
   }
 
   92% {
-    opacity: 1;
-    stroke-dashoffset: 0;
+    clip-path: inset(0 0 0 0);
+    opacity: var(--neon-line-opacity);
   }
 
   100% {
+    clip-path: inset(0 0 0 0);
     opacity: 0;
-    stroke-dashoffset: 0;
   }
 }
 
-@keyframes car-outline-run {
+@keyframes neon-sketch-scan {
   0%,
   10% {
+    left: -30%;
     opacity: 0;
-    stroke-dashoffset: 1;
   }
 
-  22%,
+  22% {
+    opacity: 0.32;
+  }
+
   78% {
-    opacity: 1;
-  }
-
-  80% {
-    stroke-dashoffset: 0;
+    left: 104%;
+    opacity: 0.36;
   }
 
   88%,
   100% {
+    left: 110%;
     opacity: 0;
-    stroke-dashoffset: 0;
   }
 }
 
@@ -1210,14 +1207,10 @@ a {
     width: 100vw;
   }
 
-  .car-outline-svg {
+  .neon-sketch {
     max-height: 42svh;
     transform: translate(-50%, -50%);
     width: 94vw;
-  }
-
-  .outline-fine {
-    stroke-width: 0.8;
   }
 }
 
@@ -1233,8 +1226,8 @@ a {
     transition-duration: 0.001ms !important;
   }
 
-  .car-outline-base .car-outline-line,
-  .car-outline-runner .car-outline-line {
+  .neon-sketch-layer,
+  .neon-sketch-scan {
     animation-duration: var(--ignition-duration);
   }
 }

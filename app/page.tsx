@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import Image from "next/image";
 import {
   Suspense,
   useEffect,
@@ -486,132 +487,37 @@ function HypercarCanvas() {
   );
 }
 
-const carContourLines = [
+const neonSketchLayers = [
   {
-    className: "outline-main",
-    d: "M70 408 C87 390 89 353 106 316 C142 269 190 225 250 208 C287 198 328 199 364 211 C428 174 499 149 578 139 C673 126 784 138 862 166 C903 181 934 201 982 217 C1036 207 1100 202 1162 207 L1137 219 C1160 235 1174 262 1178 300 C1183 323 1174 344 1152 360",
+    className: "neon-sketch-detail",
+    src: "/assets/nebula-sketch-neon-detail.png",
   },
   {
-    className: "outline-main",
-    d: "M68 407 C160 423 274 423 397 416 C465 424 555 422 640 411 C687 443 752 439 786 407 C857 410 947 402 1019 390 C1068 389 1117 400 1150 420",
-  },
-  {
-    className: "outline-detail",
-    d: "M105 318 C138 288 166 259 210 237 C238 223 269 219 309 223 C339 228 364 237 383 255 C432 225 493 195 570 170 C645 146 731 143 809 159",
-  },
-  {
-    className: "outline-detail",
-    d: "M360 210 C442 161 526 137 638 134 C738 132 826 151 898 196",
-  },
-  {
-    className: "outline-detail",
-    d: "M485 185 C569 149 673 143 755 154 C795 159 819 176 827 205 C829 221 827 237 820 252",
-  },
-  {
-    className: "outline-fine",
-    d: "M754 154 C790 166 811 187 813 222 C815 244 807 262 795 276",
-  },
-  {
-    className: "outline-detail",
-    d: "M744 184 C792 178 850 190 892 219 C874 236 842 247 795 248 L742 247 L744 184",
-  },
-  {
-    className: "outline-fine",
-    d: "M816 188 C856 190 885 200 907 216 M809 218 C837 213 867 215 891 225",
-  },
-  {
-    className: "outline-detail",
-    d: "M773 253 C840 237 912 254 963 293 C928 322 869 348 797 363 C765 335 758 288 773 253",
-  },
-  {
-    className: "outline-fine",
-    d: "M828 277 C880 265 925 275 959 295 M821 333 C865 320 909 300 942 281",
-  },
-  {
-    className: "outline-detail",
-    d: "M198 308 C314 315 439 294 566 244 C613 226 649 221 679 233",
-  },
-  {
-    className: "outline-fine",
-    d: "M324 280 C346 253 383 236 433 229 M287 301 C334 293 387 278 450 255",
-  },
-  {
-    className: "outline-detail",
-    d: "M395 315 C444 290 507 278 574 282 C552 304 507 318 451 320 C425 321 407 319 395 315",
-  },
-  {
-    className: "outline-accent",
-    d: "M448 302 C494 288 543 284 580 288 C559 305 512 315 460 314",
-  },
-  {
-    className: "outline-accent",
-    d: "M116 319 L157 288 M112 343 C130 333 148 321 164 306",
-  },
-  {
-    className: "outline-detail",
-    d: "M613 411 C592 354 599 289 634 250 C660 221 702 213 737 235 C783 264 798 345 770 399 C746 446 643 455 613 411",
-  },
-  {
-    className: "outline-fine",
-    d: "M633 405 C612 350 623 287 661 258 C687 239 720 246 741 275 C767 311 765 369 735 400 C704 431 656 429 633 405",
-  },
-  {
-    className: "outline-fine",
-    d: "M686 253 L685 424 M628 337 L751 333 M648 285 L729 386 M731 282 L648 389 M656 261 L715 414 M616 368 L762 302",
-  },
-  {
-    className: "outline-detail",
-    d: "M987 398 C966 341 976 280 1012 244 C1039 217 1077 218 1104 250 C1137 290 1137 362 1101 402 C1069 438 1013 430 987 398",
-  },
-  {
-    className: "outline-fine",
-    d: "M1003 391 C984 339 997 285 1028 258 C1052 237 1084 244 1101 275 C1120 312 1113 369 1084 398 C1057 424 1021 418 1003 391",
-  },
-  {
-    className: "outline-fine",
-    d: "M1054 254 L1048 415 M1000 327 L1116 329 M1023 275 L1088 394 M1091 274 L1017 391 M997 364 L1113 295",
-  },
-  {
-    className: "outline-detail",
-    d: "M904 220 C982 205 1070 198 1159 203 M1022 215 C1062 208 1118 207 1168 211",
-  },
-  {
-    className: "outline-accent",
-    d: "M802 398 C855 397 912 389 967 372 M828 410 C885 405 940 394 990 378",
-  },
-  {
-    className: "outline-accent",
-    d: "M72 408 C153 424 274 424 398 415 C442 423 514 422 605 414",
+    className: "neon-sketch-strong",
+    src: "/assets/nebula-sketch-neon-strong.png",
   },
 ] as const;
-
-function CarContourLines() {
-  return carContourLines.map(({ className, d }, index) => (
-    <path
-      className={`car-outline-line ${className}`}
-      d={d}
-      key={`${className}-${index}`}
-      pathLength={1}
-    />
-  ));
-}
 
 function IgnitionIntro() {
   return (
     <div className="ignition-intro" aria-hidden="true">
       <div className="ignition-rig">
-        <svg
-          className="car-outline-svg"
-          focusable="false"
-          viewBox="0 0 1200 520"
-        >
-          <g className="car-outline-base">
-            <CarContourLines />
-          </g>
-          <g className="car-outline-runner">
-            <CarContourLines />
-          </g>
-        </svg>
+        <div className="neon-sketch" role="presentation">
+          {neonSketchLayers.map(({ className, src }) => (
+            <Image
+              alt=""
+              className={`neon-sketch-layer ${className}`}
+              draggable={false}
+              height={462}
+              key={src}
+              priority
+              src={src}
+              unoptimized
+              width={823}
+            />
+          ))}
+          <span className="neon-sketch-scan" />
+        </div>
       </div>
     </div>
   );
