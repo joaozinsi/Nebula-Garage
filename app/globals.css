@@ -23,6 +23,7 @@
 html {
   background: var(--background);
   color-scheme: dark;
+  scroll-padding-top: 96px;
   scroll-behavior: smooth;
 }
 
@@ -42,6 +43,36 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  background: #ffffff;
+  border: 1px solid rgba(255, 21, 56, 0.72);
+  border-radius: 8px;
+  box-shadow: 0 0 28px rgba(255, 21, 56, 0.34);
+  color: #050505;
+  font-size: 0.82rem;
+  font-weight: 900;
+  left: 24px;
+  min-height: 42px;
+  padding: 10px 14px;
+  position: fixed;
+  text-transform: uppercase;
+  top: 18px;
+  transform: translateY(-160%);
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+  z-index: 50;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 .site-shell {
@@ -78,13 +109,14 @@ a {
 
 .canvas-stage {
   inset: 0;
+  pointer-events: none;
   position: fixed;
   z-index: 0;
 }
 
 .canvas-stage canvas {
   display: block;
-  touch-action: none;
+  touch-action: auto;
 }
 
 .ignition-intro {
@@ -462,6 +494,7 @@ a {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)),
     rgba(4, 4, 4, 0.58);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
   backdrop-filter: blur(22px) saturate(1.35);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -530,14 +563,43 @@ a {
 
 .primary-nav a {
   opacity: 0.72;
+  padding: 8px 0;
+  position: relative;
   transition:
     color 180ms ease,
-    opacity 180ms ease;
+    opacity 180ms ease,
+    text-shadow 180ms ease;
 }
 
-.primary-nav a:hover {
-  color: #ffffff;
+.primary-nav a::after {
+  background: var(--red);
+  border-radius: 999px;
+  bottom: 1px;
+  box-shadow: 0 0 18px rgba(255, 21, 56, 0.72);
+  content: "";
+  height: 1px;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  width: 100%;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  color: var(--red);
   opacity: 1;
+  text-shadow: 0 0 18px rgba(255, 21, 56, 0.56);
+}
+
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .nav-cta {
@@ -559,7 +621,8 @@ a {
   white-space: nowrap;
 }
 
-.nav-cta:hover {
+.nav-cta:hover,
+.nav-cta:focus-visible {
   background: rgba(255, 21, 56, 0.14);
   box-shadow: 0 0 26px rgba(255, 21, 56, 0.24);
   transform: translateY(-1px);
@@ -615,6 +678,7 @@ a {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.045) 42%, rgba(255, 21, 56, 0.1)),
     rgba(6, 6, 6, 0.54);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
   backdrop-filter: blur(28px) saturate(1.5);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 8px;
@@ -765,6 +829,7 @@ a {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
     rgba(9, 9, 9, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
   backdrop-filter: blur(22px) saturate(1.25);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
@@ -1127,18 +1192,39 @@ a {
   padding: 0 24px;
   text-transform: uppercase;
   transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
     box-shadow 180ms ease,
     transform 180ms ease;
 }
 
-.final-link:hover {
+.final-link:hover,
+.final-link:focus-visible {
+  background: rgba(255, 21, 56, 0.2);
+  border-color: rgba(255, 21, 56, 0.9);
   box-shadow:
-    0 0 0 5px rgba(255, 255, 255, 0.08),
-    0 0 44px rgba(255, 21, 56, 0.34);
+    inset 0 0 18px rgba(255, 21, 56, 0.28),
+    0 0 0 5px rgba(255, 21, 56, 0.12),
+    0 0 24px rgba(255, 21, 56, 0.7),
+    0 0 58px rgba(255, 21, 56, 0.36);
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar,
+  .vision-card,
+  .system-card {
+    background: rgba(8, 8, 8, 0.9);
+  }
+}
+
 @media (max-width: 920px) {
+  html {
+    scroll-padding-top: 86px;
+  }
+
   .topbar {
     gap: 14px;
     left: 18px;
@@ -1219,6 +1305,10 @@ a {
 }
 
 @media (max-width: 680px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+
   .site-shell::before {
     background:
       radial-gradient(circle at 50% 32%, transparent 0, transparent 24%, rgba(0, 0, 0, 0.84) 70%),

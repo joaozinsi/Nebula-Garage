@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Nebula Garage | Montadora de Hipercarros",
   description:
-    "Landing page interativa da Nebula Garage com hipercarro 3D, particulas responsivas e painel liquid glass.",
+    "Landing page interativa da Nebula Garage com hipercarro 3D, partículas responsivas e painel liquid glass.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

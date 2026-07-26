@@ -13,49 +13,59 @@ import {
 import * as THREE from "three";
 
 const CAR_TEXTURE = "/assets/nebula-hypercar.png";
+const PARTICLE_COUNTS = {
+  desktop: 1180,
+  mobile: 360,
+  reducedMotion: 180,
+} as const;
+
+const INTRO_TIMEOUT_MS = {
+  default: 12850,
+  reducedMotion: 9000,
+} as const;
 
 const engineeringSystems = [
   {
     kicker: "Aero ativa",
-    title: "Superficie viva em alta velocidade",
-    copy: "Dutos ocultos, asa adaptativa e difusor variavel ajustam a pressao do ar como se o carro respirasse antes da curva.",
+    title: "Superfície viva em alta velocidade",
+    copy: "Dutos ocultos, asa adaptativa e difusor variável ajustam a pressão do ar como se o carro respirasse antes da curva.",
     metric: "420 kg",
     label: "carga simulada",
   },
   {
-    kicker: "Propulsao",
-    title: "Torque eletrico antes do rugido",
+    kicker: "Propulsão",
+    title: "Torque elétrico antes do rugido",
     copy: "O eixo dianteiro eletrificado corrige a entrada da curva enquanto o V8 central entrega a pancada final na reta.",
     metric: "2.4 s",
     label: "0-100 km/h",
   },
   {
     kicker: "Software",
-    title: "Modo pista com memoria muscular",
-    copy: "Telemetria, freio regenerativo e vetorizacao de torque aprendem o tracado e devolvem controle sem roubar drama.",
+    title: "Modo pista com memória muscular",
+    copy: "Telemetria, freio regenerativo e vetorização de torque aprendem o traçado e devolvem controle sem roubar drama.",
     metric: "1000 Hz",
-    label: "leitura dinamica",
+    label: "leitura dinâmica",
   },
 ];
 
 const atelierSteps = [
   "Escaneamento 3D do cockpit do cliente",
-  "Laminacao manual do carbono aparente",
-  "Cabine em couro tecnico e aluminio frio",
+  "Laminação manual do carbono aparente",
+  "Cabine em couro técnico e alumínio frio",
   "Shakedown noturno antes da entrega",
 ];
 
 const seriesDetails = [
-  ["01", "serie fundadora"],
+  ["01", "série fundadora"],
   ["40", "unidades numeradas"],
-  ["6", "meses de calibracao"],
+  ["6", "meses de calibração"],
   ["1", "engenheiro dedicado"],
 ];
 
 const ownershipMoments = [
   "Entrega privada em pista fechada",
-  "Ajuste fino de direcao, pedal e mapa hibrido",
-  "Relatorio cinematico da primeira volta",
+  "Ajuste fino de direção, pedal e mapa híbrido",
+  "Relatório cinemático da primeira volta",
   "Convite para o Nebula Night Run anual",
 ];
 
@@ -309,7 +319,9 @@ function TunnelRibs({
 
         return (
           <mesh key={rib} position={[0, 0, depth]} scale={scale}>
-            <torusGeometry args={[1, isRed ? 0.006 : 0.0035, 6, 112]} />
+            <torusGeometry
+              args={[1, isRed ? 0.006 : 0.0035, 6, isMobile ? 72 : 112]}
+            />
             <meshBasicMaterial
               blending={THREE.AdditiveBlending}
               color={isRed ? "#ff1538" : "#f4f4f4"}
@@ -334,7 +346,20 @@ function HypercarTexture({
   reducedMotion: boolean;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
-  const texture = useLoader(THREE.TextureLoader, CAR_TEXTURE);
+  const loadedTexture = useLoader(THREE.TextureLoader, CAR_TEXTURE);
+  const texture = useMemo(() => {
+    const configuredTexture = loadedTexture.clone();
+    configuredTexture.colorSpace = THREE.SRGBColorSpace;
+    configuredTexture.anisotropy = isMobile ? 2 : 4;
+    configuredTexture.needsUpdate = true;
+    return configuredTexture;
+  }, [isMobile, loadedTexture]);
+
+  useEffect(() => {
+    return () => {
+      texture.dispose();
+    };
+  }, [texture]);
 
   useFrame(({ clock }) => {
     const mesh = meshRef.current;
@@ -462,7 +487,11 @@ function HypercarScene({
 function HypercarCanvas() {
   const { isMobile, reducedMotion } = useAdaptiveScene();
   const pointer = usePointerTracker();
-  const particleCount = reducedMotion ? 220 : isMobile ? 430 : 1180;
+  const particleCount = reducedMotion
+    ? PARTICLE_COUNTS.reducedMotion
+    : isMobile
+      ? PARTICLE_COUNTS.mobile
+      : PARTICLE_COUNTS.desktop;
 
   return (
     <Canvas
@@ -535,7 +564,9 @@ export default function Home() {
     ).matches;
     const introTimer = window.setTimeout(
       () => setShowIntro(false),
-      prefersReducedMotion ? 9000 : 12850,
+      prefersReducedMotion
+        ? INTRO_TIMEOUT_MS.reducedMotion
+        : INTRO_TIMEOUT_MS.default,
     );
 
     return () => {
@@ -545,6 +576,9 @@ export default function Home() {
 
   return (
     <main className="site-shell">
+      <a className="skip-link" href="#top">
+        Pular para conteúdo
+      </a>
       {showIntro ? <IgnitionIntro /> : null}
 
       <div aria-hidden="true" className="canvas-stage">
@@ -559,8 +593,8 @@ export default function Home() {
         <nav aria-label="Menu principal" className="primary-nav">
           <a href="#atelier">Atelier</a>
           <a href="#engineering">Engenharia</a>
-          <a href="#series">Serie 01</a>
-          <a href="#experience">Experiencia</a>
+          <a href="#series">Série 01</a>
+          <a href="#experience">Experiência</a>
         </nav>
         <a className="nav-cta" href="#request">
           Entrar no programa
@@ -571,23 +605,23 @@ export default function Home() {
         <div className="product-tag">
           <p>Montadora de hipercarros</p>
           <h1>NEBULA-01</h1>
-          <span>Carbono exposto. Propulsao hibrida. Assinatura vermelha.</span>
+          <span>Carbono exposto. Propulsão híbrida. Assinatura vermelha.</span>
         </div>
 
         <aside className="vision-card" id="vision" aria-labelledby="vision-title">
-          <p className="eyebrow">Visao da empresa</p>
+          <p className="eyebrow">Visão da empresa</p>
           <h2 id="vision-title">
-            Construir hipercarros como instrumentos de precisao.
+            Construir hipercarros como instrumentos de precisão.
           </h2>
           <p>
-            A Nebula Garage une aerodinamica ativa, manufatura artesanal e
-            software de pista para criar series limitadas que parecem
+            A Nebula Garage une aerodinâmica ativa, manufatura artesanal e
+            software de pista para criar séries limitadas que parecem
             silenciosas no escuro e violentas quando a luz vermelha acende.
           </p>
-          <div className="spec-grid" aria-label="Indicadores da visao Nebula">
+          <div className="spec-grid" aria-label="Indicadores da visão Nebula">
             <span>
               <strong>01</strong>
-              Serie fundadora
+              Série fundadora
             </span>
             <span>
               <strong>980</strong>
@@ -601,7 +635,7 @@ export default function Home() {
         </aside>
       </section>
 
-      <div className="storyline" aria-label="Experiencia Nebula Garage">
+      <div className="storyline" aria-label="Experiência Nebula Garage">
         <section
           className="section engineering-section"
           id="engineering"
@@ -610,12 +644,12 @@ export default function Home() {
           <div className="section-heading">
             <p className="eyebrow">Engenharia emocional</p>
             <h2 id="engineering-title">
-              Um hipercarro que parece uma sombra ate decidir atacar.
+              Um hipercarro que parece uma sombra até decidir atacar.
             </h2>
             <span>
-              Cada sistema foi desenhado para criar contraste: silencio,
-              precisao, brutalidade e uma assinatura vermelha que aparece como
-              uma faisca no escuro.
+              Cada sistema foi desenhado para criar contraste: silêncio,
+              precisão, brutalidade e uma assinatura vermelha que aparece como
+              uma faísca no escuro.
             </span>
           </div>
 
@@ -644,11 +678,11 @@ export default function Home() {
 
           <div className="atelier-copy">
             <p className="eyebrow">Atelier orbital</p>
-            <h2 id="atelier-title">Cada unidade nasce como uma peca unica.</h2>
+            <h2 id="atelier-title">Cada unidade nasce como uma peça única.</h2>
             <p>
-              A Nebula Garage trata configuracao como ritual: proporcao do
+              A Nebula Garage trata configuração como ritual: proporção do
               assento, textura do carbono, tom do vermelho e resposta do pedal
-              sao refinados em uma sala escura, com o carro aceso por linhas de
+              são refinados em uma sala escura, com o carro aceso por linhas de
               luz.
             </p>
             <div className="atelier-steps">
@@ -668,8 +702,8 @@ export default function Home() {
           aria-labelledby="series-title"
         >
           <div className="series-intro">
-            <p className="eyebrow">Serie 01</p>
-            <h2 id="series-title">Quarenta carros. Nenhuma repeticao.</h2>
+            <p className="eyebrow">Série 01</p>
+            <h2 id="series-title">Quarenta carros. Nenhuma repetição.</h2>
           </div>
 
           <div className="series-board">
@@ -678,9 +712,9 @@ export default function Home() {
             </div>
             <div className="series-copy">
               <p>
-                A primeira serie Nebula existe para virar referencia: uma
-                colecao curta, obsessiva e feita para clientes que querem
-                presenca antes mesmo de ligar o motor.
+                A primeira série Nebula existe para virar referência: uma
+                coleção curta, obsessiva e feita para clientes que querem
+                presença antes mesmo de ligar o motor.
               </p>
               <div className="series-detail-grid">
                 {seriesDetails.map(([value, label]) => (
@@ -700,14 +734,14 @@ export default function Home() {
           aria-labelledby="experience-title"
         >
           <div className="experience-copy">
-            <p className="eyebrow">Experiencia de posse</p>
+            <p className="eyebrow">Experiência de posse</p>
             <h2 id="experience-title">
               O primeiro contato precisa parecer uma cena de cinema.
             </h2>
             <p>
-              O cliente nao recebe apenas um carro. Recebe uma narrativa
+              O cliente não recebe apenas um carro. Recebe uma narrativa
               pessoal, calibrada para transformar cada entrega, cada volta e
-              cada noite de pista em memoria.
+              cada noite de pista em memória.
             </p>
           </div>
 

@@ -38,10 +38,11 @@ test("server-renders the Nebula Garage landing page", async () => {
   );
   assert.match(html, /NEBULA-01/);
   assert.match(html, /ignition-intro/);
-  assert.match(html, /Visao da empresa/);
+  assert.match(html, /Pular para conteúdo/);
+  assert.match(html, /Visão da empresa/);
   assert.match(html, /Engenharia emocional/);
   assert.match(html, /Atelier orbital/);
-  assert.match(html, /Experiencia de posse/);
+  assert.match(html, /Experiência de posse/);
   assert.match(html, /Entrar no programa/);
   assert.doesNotMatch(
     html,
@@ -61,12 +62,15 @@ test("removes starter-only preview assets", async () => {
   assert.match(css, /neon-contour-run/);
   assert.match(css, /neon-sketch-complete/);
   assert.match(css, /neon-sketch-scan/);
+  assert.match(css, /skip-link/);
+  assert.match(css, /pointer-events: none/);
   assert.match(css, /--ignition-duration: 12\.8s/);
   assert.match(page, /nebula-sketch-neon-detail\.png/);
   assert.match(page, /nebula-sketch-neon-strong\.png/);
   assert.doesNotMatch(page, /ignition-headlight|headlight-left|headlight-right/);
   assert.match(page, /@react-three\/fiber/);
-  assert.match(page, /prefersReducedMotion \? 9000 : 12850/);
+  assert.match(page, /PARTICLE_COUNTS/);
+  assert.match(page, /INTRO_TIMEOUT_MS/);
   assert.match(page, /nebula-hypercar\.png/);
   assert.match(layout, /lang="pt-BR"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
