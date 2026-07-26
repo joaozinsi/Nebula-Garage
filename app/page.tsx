@@ -12,7 +12,24 @@ import {
 } from "react";
 import * as THREE from "three";
 
-const CAR_TEXTURE = "/assets/nebula-hypercar.png";
+const GITHUB_PAGES_BASE_PATH = "/Nebula-Garage";
+const PUBLIC_ASSET_SEGMENT = "assets";
+
+function getAssetPath(fileName: string) {
+  const assetPath = `/${PUBLIC_ASSET_SEGMENT}/${fileName}`;
+
+  if (
+    typeof window !== "undefined" &&
+    (window.location.pathname === GITHUB_PAGES_BASE_PATH ||
+      window.location.pathname.startsWith(`${GITHUB_PAGES_BASE_PATH}/`))
+  ) {
+    return `${GITHUB_PAGES_BASE_PATH}${assetPath}`;
+  }
+
+  return assetPath;
+}
+
+const CAR_TEXTURE = "nebula-hypercar.png";
 const PARTICLE_COUNTS = {
   desktop: 1180,
   mobile: 360,
@@ -346,7 +363,10 @@ function HypercarTexture({
   reducedMotion: boolean;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
-  const loadedTexture = useLoader(THREE.TextureLoader, CAR_TEXTURE);
+  const loadedTexture = useLoader(
+    THREE.TextureLoader,
+    getAssetPath(CAR_TEXTURE),
+  );
   const texture = useMemo(() => {
     const configuredTexture = loadedTexture.clone();
     configuredTexture.colorSpace = THREE.SRGBColorSpace;
@@ -519,11 +539,11 @@ function HypercarCanvas() {
 const neonSketchLayers = [
   {
     className: "neon-sketch-detail",
-    src: "/assets/nebula-sketch-neon-detail.png",
+    src: getAssetPath("nebula-sketch-neon-detail.png"),
   },
   {
     className: "neon-sketch-strong",
-    src: "/assets/nebula-sketch-neon-strong.png",
+    src: getAssetPath("nebula-sketch-neon-strong.png"),
   },
 ] as const;
 

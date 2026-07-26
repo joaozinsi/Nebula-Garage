@@ -234,8 +234,8 @@ a:focus-visible {
   filter:
     drop-shadow(0 0 5px rgba(255, 21, 56, 0.54))
     drop-shadow(0 0 20px rgba(255, 21, 56, 0.3));
-  mask-image: url("/assets/nebula-sketch-neon-detail.png");
-  -webkit-mask-image: url("/assets/nebula-sketch-neon-detail.png");
+  mask-image: url("./nebula-sketch-neon-detail.png");
+  -webkit-mask-image: url("./nebula-sketch-neon-detail.png");
 }
 
 .neon-runner-strong {
@@ -244,8 +244,8 @@ a:focus-visible {
     drop-shadow(0 0 10px rgba(255, 21, 56, 0.98))
     drop-shadow(0 0 34px rgba(255, 21, 56, 0.76))
     drop-shadow(0 0 72px rgba(255, 21, 56, 0.36));
-  mask-image: url("/assets/nebula-sketch-neon-strong.png");
-  -webkit-mask-image: url("/assets/nebula-sketch-neon-strong.png");
+  mask-image: url("./nebula-sketch-neon-strong.png");
+  -webkit-mask-image: url("./nebula-sketch-neon-strong.png");
 }
 
 .neon-runner-return {
@@ -924,7 +924,7 @@ a:focus-visible {
 }
 
 .atelier-image {
-  background-image: url("/assets/nebula-hypercar.png");
+  background-image: url("./nebula-hypercar.png");
   background-position: 46% center;
   background-size: cover;
   display: block;

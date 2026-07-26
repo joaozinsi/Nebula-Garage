@@ -65,6 +65,12 @@ test("removes starter-only preview assets", async () => {
   assert.match(css, /skip-link/);
   assert.match(css, /pointer-events: none/);
   assert.match(css, /--ignition-duration: 12\.8s/);
+  assert.match(css, /url\("\.\/nebula-sketch-neon-detail\.png"\)/);
+  assert.match(css, /url\("\.\/nebula-sketch-neon-strong\.png"\)/);
+  assert.match(css, /url\("\.\/nebula-hypercar\.png"\)/);
+  assert.doesNotMatch(css, /url\("\/assets\/nebula-/);
+  assert.match(page, /GITHUB_PAGES_BASE_PATH/);
+  assert.match(page, /PUBLIC_ASSET_SEGMENT/);
   assert.match(page, /nebula-sketch-neon-detail\.png/);
   assert.match(page, /nebula-sketch-neon-strong\.png/);
   assert.doesNotMatch(page, /ignition-headlight|headlight-left|headlight-right/);
