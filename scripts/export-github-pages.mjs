@@ -83,7 +83,10 @@ async function rewriteBuiltAssets(directory, basePath) {
 
 function rewriteRootAssetPaths(source, basePath) {
   if (!basePath) {
-    return rewriteLocalFontPaths(source, basePath);
+    return rewriteVitePreloadBasePath(
+      rewriteLocalFontPaths(source, basePath),
+      basePath,
+    );
   }
 
   const rewritten = source
@@ -94,17 +97,37 @@ function rewriteRootAssetPaths(source, basePath) {
     .replaceAll("/window.svg", `${basePath}/window.svg`)
     .replaceAll("/_vinext/", `${basePath}/_vinext/`);
 
-  return rewriteLocalFontPaths(rewritten, basePath);
+  return rewriteVitePreloadBasePath(
+    rewriteLocalFontPaths(rewritten, basePath),
+    basePath,
+  );
 }
 
 function rewriteLocalFontPaths(source, basePath) {
-  const normalizedSource = source.replaceAll("\\", "/");
   const fontBase = basePath
     ? `${basePath}/assets/_vinext_fonts/`
     : "/assets/_vinext_fonts/";
 
-  return normalizedSource.replace(
-    /url\([^)]*?\.vinext\/fonts\//g,
+  return source.replace(
+    /url\([^)]*?\.vinext[\\/]+fonts[\\/]+/g,
     `url(${fontBase}`,
   );
+}
+
+function rewriteVitePreloadBasePath(source, basePath) {
+  if (!basePath) {
+    return source;
+  }
+
+  const preloadBase = `${basePath}/`;
+
+  return source
+    .replaceAll(
+      "function(e){return`/`+e}",
+      `function(e){return e.startsWith("/")?e:\`${preloadBase}\`+e}`,
+    )
+    .replaceAll(
+      'function(e){return"/"+e}',
+      `function(e){return e.startsWith("/")?e:"${preloadBase}"+e}`,
+    );
 }
